@@ -269,11 +269,11 @@ class LinearLayer(Layer):
                 input, of shape (batch_size, n_in).
         """
         # compute and save gradients in the layer for the update
-        self._grad_W_current = np.matmul(np.transpose(self._cache_current), grad_z)
-        self._grad_b_current = grad_z
-        ### REVIEWWWW!!!!
+        self._grad_W_current = np.matmul(self._cache_current.T, grad_z)
+        self._grad_b_current = np.sum(grad_z, axis=0, keepdims=True) 
+
         # back-pass 
-        return np.matmul(grad_z, np.transpose(self._W))
+        return np.matmul(grad_z, self._W.T)
 
     def update_params(self, learning_rate):
         """
@@ -283,14 +283,8 @@ class LinearLayer(Layer):
         Arguments:
             learning_rate {float} -- Learning rate of update step.
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        self._W = self._W - learning_rate * self._grad_W_current
+        self._b = self._b - learning_rate * self._grad_b_current
 
 
 class MultiLayerNetwork:

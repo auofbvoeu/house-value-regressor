@@ -222,20 +222,18 @@ class LinearLayer(Layer):
         """
         self.n_in = n_in
         self.n_out = n_out
+        
+        # y = xW + b
+        self._W = xavier_init((n_in, n_out))
+        self._b = np.zeros((1, n_out))
 
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        self._W = None
-        self._b = None
-
+        # store the layer's input X since it will be required during the backward pass for dL/dW
         self._cache_current = None
+        
+        # gradient of the loss with respect to the weight matrix 
         self._grad_W_current = None
+        # gradient of the loss with respect to the bias
         self._grad_b_current = None
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
 
     def forward(self, x):
         """
@@ -250,14 +248,11 @@ class LinearLayer(Layer):
         Returns:
             {np.ndarray} -- Output array of shape (batch_size, n_out)
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
+        # store the layer's input X since it will be required during the backward pass for dL/dW
+        self._cache_current = x
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        # given the dimensions in _init_ , it performs xW + b as stated in the specs
+        return np.add(np.matmul(x,self._W), self._b)
 
     def backward(self, grad_z):
         """
@@ -273,14 +268,12 @@ class LinearLayer(Layer):
             {np.ndarray} -- Array containing gradient with respect to layer
                 input, of shape (batch_size, n_in).
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        # compute and save gradients in the layer for the update
+        self._grad_W_current = np.matmul(np.transpose(self._cache_current), grad_z)
+        self._grad_b_current = grad_z
+        ### REVIEWWWW!!!!
+        # back-pass 
+        return np.matmul(grad_z, np.transpose(self._W))
 
     def update_params(self, learning_rate):
         """

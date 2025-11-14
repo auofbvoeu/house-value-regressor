@@ -112,19 +112,19 @@ class SigmoidLayer(Layer):
         `_cache_current`.
 
         Arguments:
-            x {np.ndarray} -- Input array of shape (batch_size, n_in).
+            x {np.ndarray} -- Input array of shape (batch_size, n_in (N_OUT IN REALITY HERE)).
 
         Returns:
             {np.ndarray} -- Output array of shape (batch_size, n_out)
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
+        # in this case x is the result from the linear transformation (z)
+        sigmoid_output = (1.0 / (1.0 + np.exp(-x)))
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        # given its derivative, for sigmoid is better to store \sigma(z)
+        self._cache_current = sigmoid_output
+        
+        return sigmoid_output
+    
 
     def backward(self, grad_z):
         """
@@ -140,14 +140,9 @@ class SigmoidLayer(Layer):
             {np.ndarray} -- Array containing gradient with respect to layer
                 input, of shape (batch_size, n_in).
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        y = self._cache_current
+        sigmoid_derivative = y * (1 - y)
+        return sigmoid_derivative * grad_z
 
 
 class ReluLayer(Layer):
@@ -174,14 +169,11 @@ class ReluLayer(Layer):
         Returns:
             {np.ndarray} -- Output array of shape (batch_size, n_out)
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
+        #given its derivative, for ReLU is indifferent storing the input or the output
+        self._cache_current = x
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        # array broadcasting and element-wise comparison
+        return np.maximum(0,x)
 
     def backward(self, grad_z):
         """
@@ -197,14 +189,12 @@ class ReluLayer(Layer):
             {np.ndarray} -- Array containing gradient with respect to layer
                 input, of shape (batch_size, n_in).
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
+        x = self._cache_current
+        # masking array of the same shape as x: True if x>0 is converted to 1, 0 otherwise
+        relu_derivative = (x > 0).astype(x.dtype)
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        # element-wise product
+        return grad_z * relu_derivative
 
 
 class LinearLayer(Layer):
@@ -293,6 +283,15 @@ class MultiLayerNetwork:
     activation functions.
     """
 
+    def create_actLayer_from_name(self, name):
+        if name == "relu":
+            return ReluLayer()
+        elif name == "sigmoid":
+            return SigmoidLayer()
+        else:
+            raise  ValueError(f"Unknown activation {name}")
+        
+
     def __init__(self, input_dim, neurons, activations):
         """
         Constructor of the multi layer network.
@@ -300,8 +299,8 @@ class MultiLayerNetwork:
         Arguments:
             - input_dim {int} -- Number of features in the input (excluding 
                 the batch dimension).
-            - neurons {list} -- Number of neurons in each linear layer 
-                represented as a list. The length of the list determines the 
+                - neurons {list} -- Number of neurons in each linear layer 
+                represented as a list. The length of the list determines the 
                 number of linear layers.
             - activations {list} -- List of the activation functions to apply 
                 to the output of each linear layer.
@@ -309,14 +308,21 @@ class MultiLayerNetwork:
         self.input_dim = input_dim
         self.neurons = neurons
         self.activations = activations
+        self._layers = []
 
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        self._layers = None
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        assert(len(neurons)) == len(activations)
+
+        input_layer = LinearLayer(input_dim, neurons[0])
+        self._layers.append(input_layer)
+        act0 = self.create_actLayer_from_name(activations[0])
+        self._layers.append(act0)
+
+        for i in range(len(neurons) - 1):
+            layer = LinearLayer(neurons[i], neurons[i+1])
+            self._layers.append(layer)
+
+            activation_layer = self.create_actLayer_from_name(activations[i+1]) 
+            self._layers.append(activation_layer)
 
     def forward(self, x):
         """

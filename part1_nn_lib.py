@@ -36,7 +36,7 @@ class Layer:
         raise NotImplementedError()
 
     def update_params(self, *args, **kwargs):
-        pass
+        return
 
 
 class MSELossLayer(Layer):
@@ -258,11 +258,12 @@ class LinearLayer(Layer):
             {np.ndarray} -- Array containing gradient with respect to layer
                 input, of shape (batch_size, n_in).
         """
-        # compute and save gradients in the layer for the update
+        # dL/dW 
         self._grad_W_current = np.matmul(self._cache_current.T, grad_z)
+        # dL/db
         self._grad_b_current = np.sum(grad_z, axis=0, keepdims=True) 
 
-        # back-pass 
+        # dL/dX
         return np.matmul(grad_z, self._W.T)
 
     def update_params(self, learning_rate):
@@ -288,9 +289,11 @@ class MultiLayerNetwork:
             return ReluLayer()
         elif name == "sigmoid":
             return SigmoidLayer()
+        elif name == "identity":
+            return None
         else:
             raise  ValueError(f"Unknown activation {name}")
-        
+           
 
     def __init__(self, input_dim, neurons, activations):
         """
@@ -312,17 +315,21 @@ class MultiLayerNetwork:
 
         assert(len(neurons)) == len(activations)
 
+        # layers built with these dimensions because Z = XW + B
         input_layer = LinearLayer(input_dim, neurons[0])
         self._layers.append(input_layer)
         act0 = self.create_actLayer_from_name(activations[0])
-        self._layers.append(act0)
+        if act0 is not None:
+            self._layers.append(act0)
 
         for i in range(len(neurons) - 1):
             layer = LinearLayer(neurons[i], neurons[i+1])
             self._layers.append(layer)
 
-            activation_layer = self.create_actLayer_from_name(activations[i+1]) 
-            self._layers.append(activation_layer)
+            activation_layer = self.create_actLayer_from_name(activations[i+1])
+            # the identity is not an activation function
+            if activation_layer is not None:
+                self._layers.append(activation_layer)
 
     def forward(self, x):
         """
@@ -335,15 +342,14 @@ class MultiLayerNetwork:
             {np.ndarray} -- Output array of shape (batch_size,
                 #_neurons_in_final_layer)
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        return np.zeros((1, self.neurons[-1])) # Replace with your own code
+        output = x
+        for layer in self._layers:
+            # layer's output becomes the next layer's input
+            output = layer(output)
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        return output
 
+    # calling a MultiLayerNetwork object will result in this call: layer(x) = layer.forward(x)
     def __call__(self, x):
         return self.forward(x)
 
@@ -359,14 +365,10 @@ class MultiLayerNetwork:
             {np.ndarray} -- Array containing gradient with respect to layer
                 input, of shape (batch_size, input_dim).
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
+        for layer in reversed(self._layers):
+            grad_z = layer.backward(grad_z)
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        return grad_z
 
     def update_params(self, learning_rate):
         """
@@ -376,15 +378,10 @@ class MultiLayerNetwork:
         Arguments:
             learning_rate {float} -- Learning rate of update step.
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
-
+        for layer in self._layers:
+            # for activation layers it will call the abstract method which will jsut return
+            layer.update_params(learning_rate)
+                
 
 def save_network(network, fpath):
     """

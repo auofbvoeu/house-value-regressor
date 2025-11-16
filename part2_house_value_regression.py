@@ -1,220 +1,358 @@
+# part2_house_value_regression.py
 import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import TensorDataset, DataLoader
+
 import pickle
 import numpy as np
 import pandas as pd
 
+from sklearn.preprocessing import LabelBinarizer, MinMaxScaler
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+
 class Regressor:
-
-    def __init__(self, x, nb_epoch = 1000):
-        # You can add any input parameters you need
-        # Remember to set them with a default value for LabTS tests
-        """ 
-        Initialise the model.
-          
-        Arguments:
-            - x {pd.DataFrame} -- Raw input data of shape 
-                (batch_size, input_size), used to compute the size 
-                of the network.
-            - nb_epoch {int} -- number of epochs to train the network.
-
+    def __init__(self, x, nb_epoch=1000, hidden_layers=[64, 32], lr=1e-3,
+                 batch_size=64, dropout=0.0, device=None):
         """
+        Initialize the Regressor.
 
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
+        Arguments:
+            - x {pd.DataFrame} -- Raw input data (training inputs) used to determine
+                preprocessing parameters and network input size.
+            - nb_epoch {int} -- default number of epochs for fit (can be overridden in fit).
+            - hidden_layers {list} -- sizes of hidden layers in the MLP.
+            - lr {float} -- learning rate (default used to initialize optimizer during fit).
+            - batch_size {int} -- default batch size used in fit.
+            - dropout {float} -- dropout probability between hidden layers.
+            - device {str or torch.device} -- 'cpu' or 'cuda' (default: cpu).
+        """
+        # store hyperparameters
+        self.nb_epoch = nb_epoch
+        self.hidden_layers = hidden_layers
+        self.lr = lr
+        self.batch_size = batch_size
+        self.dropout = dropout
+        self.device = torch.device(device if device is not None else "cpu")
 
-        # Replace this code with your own
-        X, _ = self._preprocessor(x, training = True)
+        # placeholders for preprocessors (to be fitted on training data)
+        self._num_cols = None
+        self._cat_col = None
+        self._num_scaler = None
+        self._cat_binarizer = None
+
+        # apply preprocessor on x (training=True) to determine input size
+        X, _ = self._preprocessor(x, training=True)
         self.input_size = X.shape[1]
         self.output_size = 1
-        self.nb_epoch = nb_epoch 
-        return
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        # build a PyTorch MLP model
+        layers = []
+        in_dim = self.input_size
+        for h in self.hidden_layers:
+            layers.append(nn.Linear(in_dim, h))
+            layers.append(nn.ReLU())
+            if self.dropout and self.dropout > 0.0:
+                layers.append(nn.Dropout(self.dropout))
+            in_dim = h
+        layers.append(nn.Linear(in_dim, self.output_size))
+        # For regression, no final activation (we predict raw target)
+        self.model = nn.Sequential(*layers).to(self.device)
 
-    def _preprocessor(self, x, y = None, training = False):
-        """ 
-        Preprocess input of the network.
-          
-        Arguments:
-            - x {pd.DataFrame} -- Raw input array of shape 
-                (batch_size, input_size).
-            - y {pd.DataFrame} -- Raw target array of shape (batch_size, 1).
-            - training {boolean} -- Boolean indicating if we are training or 
-                testing the model.
+        # Loss and optimizer will be constructed during fit (so hyperparams can be changed)
+        self._criterion = nn.MSELoss()
+        self._optimizer = None
+
+    def _preprocessor(self, x, y=None, training=False):
+        """
+        Preprocess input DataFrame x and optional target y.
 
         Returns:
-            - {torch.tensor} or {numpy.ndarray} -- Preprocessed input array of
-              size (batch_size, input_size). The input_size does not have to be the same as the input_size for x above.
-            - {torch.tensor} or {numpy.ndarray} -- Preprocessed target array of
-              size (batch_size, 1).
-            
+            - X_np: np.ndarray shape (n_samples, n_features)
+            - y_np: np.ndarray shape (n_samples, 1) or None
+        Side effects:
+            - if training=True, fit scalers/encoders and store them in self
+            - if training=False, use stored scalers/encoders
         """
+        # Accept pandas DataFrame or numpy array; labts gives DataFrame.
+        if isinstance(x, pd.DataFrame):
+            df = x.copy()
+        else:
+            # If it's numpy array, convert to DataFrame with generic column names
+            df = pd.DataFrame(x)
 
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
+        # Identify categorical and numeric columns (dataset specifics)
+        # Dataset as given in spec: 'ocean_proximity' (or similar). We'll locate any column with 'ocean' substring.
+        cat_cols = [c for c in df.columns if 'ocean' in c.lower() or df[c].dtype == object]
+        # For this dataset we only expect one categorical col; choose first if found
+        cat_col = cat_cols[0] if len(cat_cols) > 0 else None
+        num_cols = [c for c in df.columns if c != cat_col]
 
-        # Replace this code with your own
-        # Return preprocessed x and y, return None for y if it was None
-        return x, (y if isinstance(y, pd.DataFrame) else None)
+        # Save column lists when training
+        if training:
+            self._num_cols = num_cols
+            self._cat_col = cat_col
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        # Align to stored columns for inference
+        if not training:
+            if self._num_cols is not None:
+                # If input columns differ, select those that were present during training
+                # but allow extra columns to be ignored.
+                num_cols = [c for c in self._num_cols if c in df.columns]
+                if self._cat_col is not None and self._cat_col not in df.columns:
+                    # If categorical column missing at test time, create with all 'missing'
+                    df[self._cat_col] = 'missing'
 
-        
-    def fit(self, x, y):
+        # Handle missing values
+        # Numerical: fill with median (robust)
+        for c in num_cols:
+            if df[c].isnull().any():
+                med = df[c].median()
+                df[c] = df[c].fillna(med)
+
+        # Categorical: fill with 'missing'
+        if cat_col is not None:
+            if df[cat_col].isnull().any():
+                df[cat_col] = df[cat_col].fillna('missing')
+
+        # Extract numeric data
+        X_num = df[num_cols].astype(float).values if len(num_cols) > 0 else np.zeros((len(df), 0))
+
+        # Fit or apply MinMaxScaler
+        if training:
+            self._num_scaler = MinMaxScaler()
+            if X_num.shape[1] > 0:
+                X_num = self._num_scaler.fit_transform(X_num)
+        else:
+            if self._num_scaler is None:
+                raise RuntimeError("Preprocessor was not fitted (no num_scaler found). Call with training=True on training data first.")
+            if X_num.shape[1] > 0:
+                # If the incoming df lacks some numeric columns (rare), MinMaxScaler expects same number of features
+                X_num = self._num_scaler.transform(X_num)
+
+        # Categorical one-hot
+        if cat_col is not None:
+            X_cat_raw = df[cat_col].astype(str).values
+            if training:
+                self._cat_binarizer = LabelBinarizer(sparse_output=False)
+                X_cat = self._cat_binarizer.fit_transform(X_cat_raw)
+                # LabelBinarizer returns shape (n,1) for binary -> make 2D consistent
+                if X_cat.ndim == 1:
+                    X_cat = X_cat.reshape(-1, 1)
+            else:
+                if self._cat_binarizer is None:
+                    raise RuntimeError("Preprocessor was not fitted (no cat_binarizer found). Call with training=True on training data first.")
+                # For unseen categories, LabelBinarizer will raise; to handle unseen categories safely,
+                # we map unknown to all-zero vector (equivalent to a 'none of known categories').
+                # We'll try transform and catch ValueError.
+                try:
+                    X_cat = self._cat_binarizer.transform(X_cat_raw)
+                    if X_cat.ndim == 1:
+                        X_cat = X_cat.reshape(-1, 1)
+                except Exception:
+                    # fallback: create zeros of appropriate shape
+                    n_bin = len(self._cat_binarizer.classes_)
+                    X_cat = np.zeros((len(df), n_bin))
+        else:
+            X_cat = np.zeros((len(df), 0))
+
+        # Concatenate numeric and categorical features
+        X_all = np.hstack([X_num, X_cat]) if X_num.size and X_cat.size else (X_num if X_cat.size == 0 else X_cat)
+
+        # Prepare y if provided
+        y_np = None
+        if y is not None:
+            if isinstance(y, pd.DataFrame) or isinstance(y, pd.Series):
+                y_np = y.values.reshape(-1, 1).astype(float)
+            elif isinstance(y, np.ndarray):
+                y_np = y.reshape(-1, 1).astype(float)
+            else:
+                # If not recognized, try to convert
+                y_np = np.array(y).reshape(-1, 1).astype(float)
+
+        return X_all, y_np
+
+    def fit(self, x, y, nb_epoch=None, batch_size=None, lr=None, verbose=False):
         """
-        Regressor training function
+        Train the regressor on (x, y).
 
         Arguments:
-            - x {pd.DataFrame} -- Raw input array of shape 
-                (batch_size, input_size).
-            - y {pd.DataFrame} -- Raw output array of shape (batch_size, 1).
-
+            - x {pd.DataFrame}
+            - y {pd.DataFrame or np.ndarray}
+            - nb_epoch (optional) override default
+            - batch_size (optional) override default
+            - lr (optional) override default
         Returns:
-            self {Regressor} -- Trained model.
-
+            self
         """
+        # set hyperparam overrides
+        nb_epoch = nb_epoch if nb_epoch is not None else self.nb_epoch
+        batch_size = batch_size if batch_size is not None else self.batch_size
+        lr = lr if lr is not None else self.lr
 
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
+        # Preprocess (fit on training data)
+        X_np, y_np = self._preprocessor(x, y=y, training=True)
 
-        X, Y = self._preprocessor(x, y = y, training = True) # Do not forget
+        # Convert to tensors
+        X_tensor = torch.tensor(X_np, dtype=torch.float32)
+        y_tensor = torch.tensor(y_np, dtype=torch.float32)
+
+        dataset = TensorDataset(X_tensor, y_tensor)
+        loader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
+
+        # Optimizer
+        self._optimizer = optim.Adam(self.model.parameters(), lr=lr)
+
+        # Training loop
+        self.model.train()
+        for epoch in range(nb_epoch):
+            epoch_losses = []
+            for Xb, yb in loader:
+                Xb = Xb.to(self.device)
+                yb = yb.to(self.device)
+
+                self._optimizer.zero_grad()
+                outputs = self.model(Xb).reshape(-1, 1)
+                loss = self._criterion(outputs, yb)
+                loss.backward()
+                self._optimizer.step()
+                epoch_losses.append(loss.item())
+            if verbose and ((epoch + 1) % max(1, nb_epoch // 10) == 0 or epoch == 0):
+                avg_loss = float(np.mean(epoch_losses)) if len(epoch_losses) > 0 else 0.0
+                print(f"Epoch {epoch+1}/{nb_epoch}, loss={avg_loss:.6f}")
+
         return self
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
-
-            
     def predict(self, x):
         """
-        Output the value corresponding to an input x.
-
-        Arguments:
-            x {pd.DataFrame} -- Raw input array of shape 
-                (batch_size, input_size).
-
-        Returns:
-            {np.ndarray} -- Predicted value for the given input (batch_size, 1).
-
+        Predict outputs for input x (pandas DataFrame or numpy array).
+        Returns an np.ndarray of shape (n_samples, 1)
         """
-
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-
-        X, _ = self._preprocessor(x, training = False) # Do not forget
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        X_np, _ = self._preprocessor(x, training=False)
+        X_tensor = torch.tensor(X_np, dtype=torch.float32).to(self.device)
+        self.model.eval()
+        with torch.no_grad():
+            preds = self.model(X_tensor).cpu().numpy().reshape(-1, 1)
+        return preds
 
     def score(self, x, y):
         """
-        Function to evaluate the model accuracy on a validation dataset.
-
-        Arguments:
-            - x {pd.DataFrame} -- Raw input array of shape 
-                (batch_size, input_size).
-            - y {pd.DataFrame} -- Raw output array of shape (batch_size, 1).
-
-        Returns:
-            {float} -- Quantification of the efficiency of the model.
-
+        Compute MSE on (x, y). Returns float.
         """
-
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-
-        X, Y = self._preprocessor(x, y = y, training = False) # Do not forget
-        return 0 # Replace this code with your own
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        preds = self.predict(x)
+        # y may be DataFrame / Series / ndarray
+        if isinstance(y, pd.DataFrame) or isinstance(y, pd.Series):
+            y_np = y.values.reshape(-1, 1)
+        else:
+            y_np = np.array(y).reshape(-1, 1)
+        mse = mean_squared_error(y_np, preds)
+        return float(mse)
 
 
-def save_regressor(trained_model): 
-    """ 
-    Utility function to save the trained regressor model in part2_model.pickle.
-    """
-    # If you alter this, make sure it works in tandem with load_regressor
+def save_regressor(trained_model):
+    """ Save the trained regressor model in part2_model.pickle. """
     with open('part2_model.pickle', 'wb') as target:
         pickle.dump(trained_model, target)
     print("\nSaved model in part2_model.pickle\n")
 
 
-def load_regressor(): 
-    """ 
-    Utility function to load the trained regressor model in part2_model.pickle.
-    """
-    # If you alter this, make sure it works in tandem with save_regressor
+def load_regressor():
+    """ Load the trained regressor model in part2_model.pickle. """
     with open('part2_model.pickle', 'rb') as target:
         trained_model = pickle.load(target)
     print("\nLoaded model in part2_model.pickle\n")
     return trained_model
 
 
-
-def perform_hyperparameter_search(): 
-    # Ensure to add whatever inputs you deem necessary to this function
+def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=True, device=None):
     """
-    Performs a hyper-parameter for fine-tuning the regressor implemented 
-    in the Regressor class.
+    Simple hyper-parameter grid search.
 
     Arguments:
-        Add whatever inputs you need.
-        
+        - x, y: pandas DataFrame / Series with full training data
+        - val_fraction: fraction to hold out for validation
+        - grid: dict with lists for hyperparams, e.g.
+            {
+                'hidden_layers': [[64,32], [128,64]],
+                'lr': [1e-3, 5e-4],
+                'batch_size': [32, 64],
+                'nb_epoch': [50, 100]
+            }
     Returns:
-        The function should return your optimised hyper-parameters. 
-
+        - best_params: dict of best hyperparameters (by validation MSE)
+        - best_model: trained Regressor on full train data using best params
     """
+    if grid is None:
+        grid = {
+            'hidden_layers': [[32, 16], [256, 128, 64, 32]],
+            'lr': [1e-1],#, 1e-3, 5e-4],
+            'batch_size': [32],#, 64, 128],
+            'nb_epoch': [100],#,50,100]
+        }
 
-    #######################################################################
-    #                       ** START OF YOUR CODE **
-    #######################################################################
+    # Train/validation split
+    X_train, X_val, y_train, y_val = train_test_split(x, y, test_size=val_fraction, random_state=42)
 
-    return  # Return the chosen hyper parameters
+    best_mse = float('inf')
+    best_params = None
+    best_regressor = None
 
-    #######################################################################
-    #                       ** END OF YOUR CODE **
-    #######################################################################
+    # Iterate grid
+    import itertools
+    keys = list(grid.keys())
+    for values in itertools.product(*(grid[k] for k in keys)):
+        params = dict(zip(keys, values))
+        if verbose:
+            print("Testing params:", params)
+        reg = Regressor(X_train, nb_epoch=params.get('nb_epoch', 50),
+                        hidden_layers=params.get('hidden_layers', [64, 32]),
+                        lr=params.get('lr', 1e-3),
+                        batch_size=params.get('batch_size', 64),
+                        dropout=params.get('dropout', 0.0),
+                        device=device)
+        reg.fit(X_train, y_train, nb_epoch=params.get('nb_epoch', reg.nb_epoch),
+                batch_size=params.get('batch_size', reg.batch_size),
+                lr=params.get('lr', reg.lr), verbose=False)
+        mse = reg.score(X_val, y_val)
+        if verbose:
+            print(f"Validation MSE = {mse:.6f}")
+        if mse < best_mse:
+            best_mse = mse
+            best_params = params
+            best_regressor = reg
 
+    # Optionally, retrain best model on full data
+    if best_params is not None:
+        if verbose:
+            print("Retraining best model on full data with params:", best_params)
+        final_reg = Regressor(x, nb_epoch=best_params.get('nb_epoch', 50),
+                              hidden_layers=best_params.get('hidden_layers', [64, 32]),
+                              lr=best_params.get('lr', 1e-3),
+                              batch_size=best_params.get('batch_size', 64),
+                              dropout=best_params.get('dropout', 0.0),
+                              device=device)
+        final_reg.fit(x, y, nb_epoch=best_params.get('nb_epoch', 50),
+                      batch_size=best_params.get('batch_size', 64),
+                      lr=best_params.get('lr', 1e-3), verbose=False)
+        best_regressor = final_reg
+
+    return best_params, best_regressor
 
 
 def example_main():
-
     output_label = "median_house_value"
+    data = pd.read_csv("housing.csv")
 
-    # Use pandas to read CSV data as it contains various object types
-    # Feel free to use another CSV reader tool
-    # But remember that LabTS tests take Pandas DataFrame as inputs
-    data = pd.read_csv("housing.csv") 
-
-    # Splitting input and output
     x_train = data.loc[:, data.columns != output_label]
     y_train = data.loc[:, [output_label]]
 
-    # Training
-    # This example trains on the whole available dataset. 
-    # You probably want to separate some held-out data 
-    # to make sure the model isn't overfitting
-    regressor = Regressor(x_train, nb_epoch = 10)
-    regressor.fit(x_train, y_train)
+    regressor = Regressor(x_train, nb_epoch=10, hidden_layers=[64, 32], lr=1e-3, batch_size=128)
+    regressor.fit(x_train, y_train, verbose=True)
     save_regressor(regressor)
 
-    # Error
     error = regressor.score(x_train, y_train)
-    print(f"\nRegressor error: {error}\n")
-
+    print(f"\nRegressor MSE on training data: {error}\n")
 
 if __name__ == "__main__":
     example_main()

@@ -433,14 +433,15 @@ class Trainer:
         self.learning_rate = learning_rate
         self.loss_fun = loss_fun
         self.shuffle_flag = shuffle_flag
-
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        self._loss_layer = None
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        
+        # Choose loss layer based on given name
+        if loss_fun == "mse":
+            self._loss_layer = MSELossLayer()
+        elif loss_fun == "cross_entropy":
+            self._loss_layer = CrossEntropyLossLayer()
+        else:
+            raise ValueError(f"Unknown loss function {loss_fun}")
+        
 
     @staticmethod
     def shuffle(input_dataset, target_dataset):
@@ -454,17 +455,20 @@ class Trainer:
                 shape (#_data_points, #output_neurons).
 
         Returns: 
-            - {np.ndarray} -- shuffled inputs.
+            - {np.ndarray} -- shuffled_inputs.
             - {np.ndarray} -- shuffled_targets.
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
+        number_of_samples = input_dataset.shape[0]
+        
+        # Generate a random permutation of sample indices
+        permutation = np.random.permutation(number_of_samples)
+        
+        # Apply permutation to inputs and targets (must be the same permutation for both)
+        shuffled_inputs = input_dataset[permutation]
+        shuffled_targets = target_dataset[permutation]
+        
+        return (shuffled_inputs, shuffled_targets)
 
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
 
     def train(self, input_dataset, target_dataset):
         """
@@ -486,14 +490,36 @@ class Trainer:
             - target_dataset {np.ndarray} -- Array of corresponding targets, of
                 shape (#_training_data_points, #output_neurons).
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        number_of_samples = input_dataset.shape[0]
+        
+        for epoch in range(self.nb_epoch):
+            # Shuffle dataset if flagged 
+            if self.shuffle_flag:
+                input_dataset, target_dataset = Trainer.shuffle(input_dataset, target_dataset)
+            
+            # Mini-batch processing 
+            for start_idx in range(0, number_of_samples, self.batch_size):
+                end_idx = start_idx + self.batch_size
+                
+                # Get batch
+                batch_inputs = input_dataset[start_idx:end_idx]
+                batch_targets = target_dataset[start_idx:end_idx]
+                
+                # Forward pass through network
+                predictions = self.network(batch_inputs)
+                
+                # Compute scalar loss
+                self._loss_layer.forward(predictions, batch_targets)
+                
+                # Compute gradient of loss 
+                grad_loss = self._loss_layer.backward()
+                
+                # Backpropagate through network
+                self.network.backward(grad_loss)
+                
+                # Update paramaters
+                self.network.update_params(self.learning_rate)
+        
 
     def eval_loss(self, input_dataset, target_dataset):
         """
@@ -509,16 +535,9 @@ class Trainer:
         Returns:
             a scalar value -- the loss
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
-
-
+        predictions = self.network(input_dataset) 
+        return self._loss_layer.forward(predictions, target_dataset)
+        
 class Preprocessor:
     """
     Preprocessor: Object used to apply "preprocessing" operation to datasets.
@@ -534,14 +553,17 @@ class Preprocessor:
             data {np.ndarray} dataset used to determine the parameters for
             the normalization.
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        self.data = data
+        
+        # Get minimum and maximum per feature (column)
+        self.feature_min = data.min(axis=0)
+        self.feature_max = data.max(axis=0)
+        
+        # Find ranges per feature 
+        self.feature_range = self.feature_max - self.feature_min
+        # Fix any zero ranges (so no division by zero)
+        self.feature_range[self.feature_range == 0] = 1.0
+        
 
     def apply(self, data):
         """
@@ -552,15 +574,11 @@ class Preprocessor:
 
         Returns:
             {np.ndarray} normalized dataset.
-        """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
+        """ 
+        data = np.array(data, dtype=float) 
+        # Min-max scaling column-wise
+        return (data - self.feature_min) / self.feature_range
+    
 
     def revert(self, data):
         """
@@ -572,15 +590,10 @@ class Preprocessor:
         Returns:
             {np.ndarray} reverted dataset.
         """
-        #######################################################################
-        #                       ** START OF YOUR CODE **
-        #######################################################################
-        pass
-
-        #######################################################################
-        #                       ** END OF YOUR CODE **
-        #######################################################################
-
+        data = np.array(data, dtype=float)
+        # Reverse min-max scaling
+        return data * self.feature_range + self.feature_min
+        
 
 def example_main():
     input_dim = 4

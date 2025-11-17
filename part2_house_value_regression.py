@@ -1,4 +1,3 @@
-# part2_house_value_regression.py
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -14,7 +13,7 @@ from sklearn.metrics import mean_squared_error
 
 class Regressor:
     def __init__(self, x, nb_epoch=1000, hidden_layers=[64, 32], lr=1e-3,
-                 batch_size=64, dropout=0.0, l2_reg=0.0, device=None):
+                 batch_size=64, dropout=0.0, l2_reg=0.0, device=None, patience=50, min_delta=1e-3):
         """
         Initialize the Regressor.
 
@@ -28,6 +27,8 @@ class Regressor:
             - dropout {float} -- dropout probability between hidden layers.
             - l2_reg {float} -- L2 regularization (weight decay) coefficient.
             - device {str or torch.device} -- 'cpu' or 'cuda' (default: cpu).
+            - patience {int} -- number of epochs with no improvement after which training will be stopped.
+            - min_delta {float} -- minimum percentage change in validation loss to qualify as an improvement.
         """
         # store hyperparameters
         self.nb_epoch = nb_epoch
@@ -37,6 +38,13 @@ class Regressor:
         self.dropout = dropout
         self.device = torch.device(device if device is not None else "cpu")
         self.l2_reg = l2_reg
+        self.patience = patience
+        self.min_delta = min_delta
+
+        # internal state for early stopping
+        self.patience_counter = 0
+        self.best_val_loss = np.inf
+        self.best_epoch = 0
 
         # placeholders for preprocessors (to be fitted on training data)
         self._num_cols = None
@@ -175,24 +183,18 @@ class Regressor:
 
         return X_all, y_np
 
-    def fit(self, x, y, nb_epoch=None, batch_size=None, lr=None, verbose=False, validation_data=None):
+    def fit(self, x, y, verbose=False, validation_data=None):
         """
         Train the regressor on (x, y).
 
         Arguments:
             - x {pd.DataFrame}
             - y {pd.DataFrame or np.ndarray}
-            - nb_epoch (optional) override default
-            - batch_size (optional) override default
-            - lr (optional) override default
+            - verbose {bool}
+            - validation_data {tuple} -- optional (X_val, y_val) for validation
         Returns:
             self
         """
-        # set hyperparam overrides
-        nb_epoch = nb_epoch if nb_epoch is not None else self.nb_epoch
-        batch_size = batch_size if batch_size is not None else self.batch_size
-        lr = lr if lr is not None else self.lr
-
         # Preprocess (fit on training data)
         X_np, y_np = self._preprocessor(x, y=y, training=True)
 
@@ -201,19 +203,31 @@ class Regressor:
         y_tensor = torch.tensor(y_np, dtype=torch.float32)
 
         dataset = TensorDataset(X_tensor, y_tensor)
-        loader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
+        loader = DataLoader(dataset, batch_size=self.batch_size, shuffle=True)
 
         # Optimizer with weight decay (L2 regularization)
-        self._optimizer = optim.Adam(self.model.parameters(), lr=lr, weight_decay=self.l2_reg)
+        self._optimizer = optim.Adam(self.model.parameters(), lr=self.lr, weight_decay=self.l2_reg)
 
         self.training_losses = []
         self.validation_losses = []
+
+        # Preprocess validation data if provided
+        if validation_data is not None:
+            X_val_og, y_val_og = validation_data
+            X_val, y_val = self._preprocessor(X_val_og, y_val_og, training=False)
+            X_val_tensor = torch.tensor(X_val, dtype=torch.float32).to(self.device)
+            y_val_tensor = torch.tensor(y_val, dtype=torch.float32).to(self.device)
+
+        # Reset early stopping state
+        self.patience_counter = 0
+        self.best_val_loss = np.inf
+        self.best_epoch = 0
 
         # Set model to training mode
         self.model.train()
 
         # Training loop
-        for epoch in range(nb_epoch):
+        for epoch in range(self.nb_epoch):
             epoch_train_losses = []
 
             for Xb, Yb in loader:
@@ -234,17 +248,30 @@ class Regressor:
 
             # Compute validation loss
             if validation_data is not None:
-                X_val_og, y_val_og = validation_data
-                X_val, y_val = self._preprocessor(X_val_og, y_val_og, training=False)
-                val_preds = self.model(torch.tensor(X_val, dtype=torch.float32).to(self.device))
-                val_loss = self._criterion(val_preds, torch.tensor(y_val, dtype=torch.float32).to(self.device))
+                # Use the pre-processed tensors
+                val_preds = self.model(X_val_tensor) 
+                val_loss = self._criterion(val_preds, y_val_tensor)
                 self.validation_losses.append(val_loss.item())
 
             if verbose:
                 if validation_data is None:
-                    print(f"Epoch {epoch+1}/{nb_epoch} - train loss: {mean_train_loss:.4f}")
+                    print(f"Epoch {epoch+1}/{self.nb_epoch} - train loss: {mean_train_loss:.4f}")
                 else:
-                    print(f"Epoch {epoch+1}/{nb_epoch} - train loss: {mean_train_loss:.4f}, val loss: {val_loss.item():.4f}")
+                    print(f"Epoch {epoch+1}/{self.nb_epoch} - train loss: {mean_train_loss:.4f}, val loss: {val_loss.item():.4f}")
+
+            # Early stopping check
+            if validation_data is not None:
+                current_val_loss = val_loss.item()
+                if current_val_loss < self.best_val_loss * (1.0 - self.min_delta):
+                    self.best_val_loss = current_val_loss
+                    self.patience_counter = 0
+                    self.best_epoch = epoch + 1  # Record the best epoch
+                else:
+                    self.patience_counter += 1
+                
+                if self.patience_counter >= self.patience:
+                    print(f"Early stopping triggered at epoch {epoch+1}. Best epoch was {self.best_epoch} with val_loss: {self.best_val_loss:.4f}")
+                    break
 
         return self
 
@@ -301,10 +328,10 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
     """
     if grid is None:
         grid = {
-            'hidden_layers': [[256, 128, 64, 32]],
+            'hidden_layers': [[32,16]], #256,256,128,128
             'lr': [1e-1],
             'batch_size': [128],
-            'nb_epoch': [200],
+            'nb_epoch': [500],
             'l2_reg': [1e-3],
             'dropout': [0.0]  # Test without and with different dropout rates
         }
@@ -344,9 +371,6 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
         # Train
         reg.fit(
             X_train, y_train,
-            nb_epoch=params.get('nb_epoch', reg.nb_epoch),
-            batch_size=params.get('batch_size', reg.batch_size),
-            lr=params.get('lr', reg.lr),
             verbose=False,
             validation_data=(X_val, y_val)
         )
@@ -370,6 +394,16 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
     if best_params is not None:
         if verbose:
             print("Retraining best model on full data with params:", best_params)
+        
+        # Get the optimal number of epochs found during the search
+        optimal_epochs = best_regressor.best_epoch
+        # If early stopping never triggered (or best was epoch 0), use the full epoch count
+        if optimal_epochs == 0:
+            optimal_epochs = best_params.get('nb_epoch', 50)
+        
+        if verbose:
+            print(f"Using optimal epochs found: {optimal_epochs}")
+
         final_reg = Regressor(
             x,
             nb_epoch=best_params.get('nb_epoch', 50),
@@ -383,9 +417,6 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
 
         final_reg.fit(
             x, y,
-            nb_epoch=best_params.get('nb_epoch', 50),
-            batch_size=best_params.get('batch_size', 64),
-            lr=best_params.get('lr', 1e-3),
             verbose=False
         )
 

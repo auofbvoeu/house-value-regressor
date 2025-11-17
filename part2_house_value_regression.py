@@ -14,7 +14,7 @@ from sklearn.metrics import mean_squared_error
 
 class Regressor:
     def __init__(self, x, nb_epoch=1000, hidden_layers=[64, 32], lr=1e-3,
-                 batch_size=64, dropout=0.0, device=None):
+                 batch_size=64, dropout=0.0, l2_reg=0.0, device=None):
         """
         Initialize the Regressor.
 
@@ -26,6 +26,7 @@ class Regressor:
             - lr {float} -- learning rate (default used to initialize optimizer during fit).
             - batch_size {int} -- default batch size used in fit.
             - dropout {float} -- dropout probability between hidden layers.
+            - l2_reg {float} -- L2 regularization (weight decay) coefficient.
             - device {str or torch.device} -- 'cpu' or 'cuda' (default: cpu).
         """
         # store hyperparameters
@@ -35,6 +36,7 @@ class Regressor:
         self.batch_size = batch_size
         self.dropout = dropout
         self.device = torch.device(device if device is not None else "cpu")
+        self.l2_reg = l2_reg
 
         # placeholders for preprocessors (to be fitted on training data)
         self._num_cols = None
@@ -173,7 +175,7 @@ class Regressor:
 
         return X_all, y_np
 
-    def fit(self, x, y, nb_epoch=None, batch_size=None, lr=None, verbose=False):
+    def fit(self, x, y, nb_epoch=None, batch_size=None, lr=None, verbose=False, validation_data=None):
         """
         Train the regressor on (x, y).
 
@@ -201,26 +203,48 @@ class Regressor:
         dataset = TensorDataset(X_tensor, y_tensor)
         loader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
 
-        # Optimizer
-        self._optimizer = optim.Adam(self.model.parameters(), lr=lr)
+        # Optimizer with weight decay (L2 regularization)
+        self._optimizer = optim.Adam(self.model.parameters(), lr=lr, weight_decay=self.l2_reg)
+
+        self.training_losses = []
+        self.validation_losses = []
+
+        # Set model to training mode
+        self.model.train()
 
         # Training loop
-        self.model.train()
         for epoch in range(nb_epoch):
-            epoch_losses = []
-            for Xb, yb in loader:
+            epoch_train_losses = []
+
+            for Xb, Yb in loader:
                 Xb = Xb.to(self.device)
-                yb = yb.to(self.device)
+                Yb = Yb.to(self.device)
 
                 self._optimizer.zero_grad()
-                outputs = self.model(Xb).reshape(-1, 1)
-                loss = self._criterion(outputs, yb)
+                preds = self.model(Xb)
+                loss = self._criterion(preds, Yb)
                 loss.backward()
                 self._optimizer.step()
-                epoch_losses.append(loss.item())
-            if verbose and ((epoch + 1) % max(1, nb_epoch // 10) == 0 or epoch == 0):
-                avg_loss = float(np.mean(epoch_losses)) if len(epoch_losses) > 0 else 0.0
-                print(f"Epoch {epoch+1}/{nb_epoch}, loss={avg_loss:.6f}")
+
+                epoch_train_losses.append(loss.item())
+
+            # Store train loss
+            mean_train_loss = float(np.mean(epoch_train_losses))
+            self.training_losses.append(mean_train_loss)
+
+            # Compute validation loss
+            if validation_data is not None:
+                X_val_og, y_val_og = validation_data
+                X_val, y_val = self._preprocessor(X_val_og, y_val_og, training=False)
+                val_preds = self.model(torch.tensor(X_val, dtype=torch.float32).to(self.device))
+                val_loss = self._criterion(val_preds, torch.tensor(y_val, dtype=torch.float32).to(self.device))
+                self.validation_losses.append(val_loss.item())
+
+            if verbose:
+                if validation_data is None:
+                    print(f"Epoch {epoch+1}/{nb_epoch} - train loss: {mean_train_loss:.4f}")
+                else:
+                    print(f"Epoch {epoch+1}/{nb_epoch} - train loss: {mean_train_loss:.4f}, val loss: {val_loss.item():.4f}")
 
         return self
 
@@ -267,77 +291,108 @@ def load_regressor():
 
 def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=True, device=None):
     """
-    Simple hyper-parameter grid search.
+    Simple hyper-parameter grid search with training & validation curves.
 
-    Arguments:
-        - x, y: pandas DataFrame / Series with full training data
-        - val_fraction: fraction to hold out for validation
-        - grid: dict with lists for hyperparams, e.g.
-            {
-                'hidden_layers': [[64,32], [128,64]],
-                'lr': [1e-3, 5e-4],
-                'batch_size': [32, 64],
-                'nb_epoch': [50, 100]
-            }
     Returns:
-        - best_params: dict of best hyperparameters (by validation MSE)
-        - best_model: trained Regressor on full train data using best params
+        - best_params
+        - best_regressor (trained on full data)
+        - best_train_curve (list of train losses from the search run)
+        - best_val_curve   (list of val losses from the search run)
     """
     if grid is None:
         grid = {
-            'hidden_layers': [[32, 16], [256, 128, 64, 32]],
-            'lr': [1e-1],#, 1e-3, 5e-4],
-            'batch_size': [32],#, 64, 128],
-            'nb_epoch': [100],#,50,100]
+            'hidden_layers': [[256, 128, 64, 32]],
+            'lr': [1e-1],
+            'batch_size': [128],
+            'nb_epoch': [200],
+            'l2_reg': [1e-3],
+            'dropout': [0.0]  # Test without and with different dropout rates
         }
 
-    # Train/validation split
+    # Train/validation split for search
     X_train, X_val, y_train, y_val = train_test_split(x, y, test_size=val_fraction, random_state=42)
 
     best_mse = float('inf')
     best_params = None
     best_regressor = None
 
-    # Iterate grid
+    best_train_curve = None
+    best_val_curve = None
+
     import itertools
     keys = list(grid.keys())
+
     for values in itertools.product(*(grid[k] for k in keys)):
         params = dict(zip(keys, values))
         if verbose:
             print("Testing params:", params)
-        reg = Regressor(X_train, nb_epoch=params.get('nb_epoch', 50),
-                        hidden_layers=params.get('hidden_layers', [64, 32]),
-                        lr=params.get('lr', 1e-3),
-                        batch_size=params.get('batch_size', 64),
-                        dropout=params.get('dropout', 0.0),
-                        device=device)
-        reg.fit(X_train, y_train, nb_epoch=params.get('nb_epoch', reg.nb_epoch),
-                batch_size=params.get('batch_size', reg.batch_size),
-                lr=params.get('lr', reg.lr), verbose=False)
+
+        reg = Regressor(
+            X_train,
+            nb_epoch=params.get('nb_epoch', 50),
+            hidden_layers=params.get('hidden_layers', [64, 32]),
+            lr=params.get('lr', 1e-3),
+            batch_size=params.get('batch_size', 64),
+            dropout=params.get('dropout', 0.0),
+            l2_reg=params.get('l2_reg', 0.0),
+            device=device
+        )
+
+        # Tell regressor to use validation inside fit() (safe: no signature change)
+        reg.validation_data = (X_val, y_val)
+
+        # Train
+        reg.fit(
+            X_train, y_train,
+            nb_epoch=params.get('nb_epoch', reg.nb_epoch),
+            batch_size=params.get('batch_size', reg.batch_size),
+            lr=params.get('lr', reg.lr),
+            verbose=False,
+            validation_data=(X_val, y_val)
+        )
+
+        # Compute validation MSE
         mse = reg.score(X_val, y_val)
         if verbose:
             print(f"Validation MSE = {mse:.6f}")
+
+        # Check if best
         if mse < best_mse:
             best_mse = mse
             best_params = params
             best_regressor = reg
 
-    # Optionally, retrain best model on full data
+            # store curves from THIS run
+            best_train_curve = reg.training_losses
+            best_val_curve   = reg.validation_losses
+
+    # Retrain best model on full data (still needed)
     if best_params is not None:
         if verbose:
             print("Retraining best model on full data with params:", best_params)
-        final_reg = Regressor(x, nb_epoch=best_params.get('nb_epoch', 50),
-                              hidden_layers=best_params.get('hidden_layers', [64, 32]),
-                              lr=best_params.get('lr', 1e-3),
-                              batch_size=best_params.get('batch_size', 64),
-                              dropout=best_params.get('dropout', 0.0),
-                              device=device)
-        final_reg.fit(x, y, nb_epoch=best_params.get('nb_epoch', 50),
-                      batch_size=best_params.get('batch_size', 64),
-                      lr=best_params.get('lr', 1e-3), verbose=False)
+        final_reg = Regressor(
+            x,
+            nb_epoch=best_params.get('nb_epoch', 50),
+            hidden_layers=best_params.get('hidden_layers', [64, 32]),
+            lr=best_params.get('lr', 1e-3),
+            batch_size=best_params.get('batch_size', 64),
+            dropout=best_params.get('dropout', 0.0),
+            l2_reg=best_params.get('l2_reg', 0.0),
+            device=device
+        )
+
+        final_reg.fit(
+            x, y,
+            nb_epoch=best_params.get('nb_epoch', 50),
+            batch_size=best_params.get('batch_size', 64),
+            lr=best_params.get('lr', 1e-3),
+            verbose=False
+        )
+
         best_regressor = final_reg
 
-    return best_params, best_regressor
+    return best_params, best_regressor, best_train_curve, best_val_curve
+
 
 
 def example_main():

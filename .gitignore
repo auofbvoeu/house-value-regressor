@@ -6,5 +6,4 @@ venv
 helper.ipynb
 .DS_Store
 part2_temp.py
-test_loading.py
 train_model.py

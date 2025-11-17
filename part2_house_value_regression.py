@@ -28,7 +28,7 @@ class Regressor:
             - l2_reg {float} -- L2 regularization (weight decay) coefficient.
             - device {str or torch.device} -- 'cpu' or 'cuda' (default: cpu).
             - patience {int} -- number of epochs with no improvement after which training will be stopped.
-            - min_delta {float} -- minimum percentage change in validation loss to qualify as an improvement.
+            - min_delta {float} -- minimum percentage decrease in validation loss to qualify as an improvement.
         """
         # store hyperparameters
         self.nb_epoch = nb_epoch
@@ -67,7 +67,6 @@ class Regressor:
                 layers.append(nn.Dropout(self.dropout))
             in_dim = h
         layers.append(nn.Linear(in_dim, self.output_size))
-        # For regression, no final activation (we predict raw target)
         self.model = nn.Sequential(*layers).to(self.device)
 
         # Loss and optimizer will be constructed during fit (so hyperparams can be changed)
@@ -81,7 +80,7 @@ class Regressor:
         Returns:
             - X_np: np.ndarray shape (n_samples, n_features)
             - y_np: np.ndarray shape (n_samples, 1) or None
-        Side effects:
+        Effects:
             - if training=True, fit scalers/encoders and store them in self
             - if training=False, use stored scalers/encoders
         """
@@ -108,7 +107,7 @@ class Regressor:
         if not training:
             if self._num_cols is not None:
                 # If input columns differ, select those that were present during training
-                # but allow extra columns to be ignored.
+                # but allow extra columns to be ignored
                 num_cols = [c for c in self._num_cols if c in df.columns]
                 if self._cat_col is not None and self._cat_col not in df.columns:
                     # If categorical column missing at test time, create with all 'missing'
@@ -138,7 +137,7 @@ class Regressor:
             if self._num_scaler is None:
                 raise RuntimeError("Preprocessor was not fitted (no num_scaler found). Call with training=True on training data first.")
             if X_num.shape[1] > 0:
-                # If the incoming df lacks some numeric columns (rare), MinMaxScaler expects same number of features
+                # If the incoming df lacks some numeric columns, MinMaxScaler expects same number of features
                 X_num = self._num_scaler.transform(X_num)
 
         # Categorical one-hot
@@ -153,9 +152,9 @@ class Regressor:
             else:
                 if self._cat_binarizer is None:
                     raise RuntimeError("Preprocessor was not fitted (no cat_binarizer found). Call with training=True on training data first.")
-                # For unseen categories, LabelBinarizer will raise; to handle unseen categories safely,
-                # we map unknown to all-zero vector (equivalent to a 'none of known categories').
-                # We'll try transform and catch ValueError.
+                # For unseen categories, LabelBinarizer will raise. To handle unseen categories safely,
+                # we map unknown to all-zero vector.
+                # We try transform and catch ValueError.
                 try:
                     X_cat = self._cat_binarizer.transform(X_cat_raw)
                     if X_cat.ndim == 1:
@@ -318,7 +317,7 @@ def load_regressor():
 
 def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=True, device=None):
     """
-    Simple hyper-parameter grid search with training & validation curves.
+    Hyper-parameter grid search with training & validation curves.
 
     Returns:
         - best_params
@@ -328,12 +327,12 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
     """
     if grid is None:
         grid = {
-            'hidden_layers': [[32,16]], #256,256,128,128
-            'lr': [1e-1],
-            'batch_size': [128],
+            'hidden_layers': [[32,16], [256,128,128,64]],
+            'lr': [1e-1, 1e-2],
+            'batch_size': [32,64,1281],
             'nb_epoch': [500],
-            'l2_reg': [1e-3],
-            'dropout': [0.0]  # Test without and with different dropout rates
+            'l2_reg': [0, 1e-3, 1e-4],
+            'dropout': [0.0, 0.2, 0.5]
         }
 
     # Train/validation split for search
@@ -365,9 +364,6 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
             device=device
         )
 
-        # Tell regressor to use validation inside fit() (safe: no signature change)
-        reg.validation_data = (X_val, y_val)
-
         # Train
         reg.fit(
             X_train, y_train,
@@ -386,11 +382,11 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
             best_params = params
             best_regressor = reg
 
-            # store curves from THIS run
+            # store curves from this run
             best_train_curve = reg.training_losses
             best_val_curve   = reg.validation_losses
 
-    # Retrain best model on full data (still needed)
+    # Retrain best model on full data
     if best_params is not None:
         if verbose:
             print("Retraining best model on full data with params:", best_params)

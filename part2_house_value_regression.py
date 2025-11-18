@@ -329,7 +329,7 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
         grid = {
             'hidden_layers': [[32,16], [256,128,128,64]],
             'lr': [1e-1, 1e-2],
-            'batch_size': [32,64,1281],
+            'batch_size': [32,64,128],
             'nb_epoch': [500],
             'l2_reg': [0, 1e-3, 1e-4],
             'dropout': [0.0, 0.2, 0.5]

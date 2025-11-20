@@ -9,7 +9,7 @@ import pandas as pd
 
 from sklearn.preprocessing import LabelBinarizer, MinMaxScaler
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
+from sklearn.metrics import mean_squared_error, root_mean_squared_error
 
 class Regressor:
     def __init__(self, x, nb_epoch=1000, hidden_layers=[64, 32], lr=1e-3,
@@ -296,7 +296,7 @@ class Regressor:
             y_np = y.values.reshape(-1, 1)
         else:
             y_np = np.array(y).reshape(-1, 1)
-        mse = mean_squared_error(y_np, preds)
+        mse = root_mean_squared_error(y_np, preds)
         return float(mse)
 
 
@@ -338,7 +338,7 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
     # Train/validation split for search
     X_train, X_val, y_train, y_val = train_test_split(x, y, test_size=val_fraction, random_state=42)
 
-    best_mse = float('inf')
+    best_rmse = float('inf')
     best_params = None
     best_regressor = None
 
@@ -371,14 +371,14 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
             validation_data=(X_val, y_val)
         )
 
-        # Compute validation MSE
-        mse = reg.score(X_val, y_val)
+        # Compute validation RMSE
+        rmse = reg.score(X_val, y_val)
         if verbose:
-            print(f"Validation MSE = {mse:.6f}")
+            print(f"Validation RMSE = {rmse:.6f}")
 
         # Check if best
-        if mse < best_mse:
-            best_mse = mse
+        if rmse < best_rmse:
+            best_mse = rmse
             best_params = params
             best_regressor = reg
 

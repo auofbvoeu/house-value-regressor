@@ -4,6 +4,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error, r2_score
 import numpy as np
 import matplotlib.pyplot as plt
+from datetime import datetime
 
 
 # Load data
@@ -22,6 +23,7 @@ best_params, best_model, train_curve, val_curve = perform_hyperparameter_search(
     val_fraction=0.2,
     verbose=True
 )
+baseline_info = getattr(best_model, "validation_baseline", None)
 
 print("Best hyperparameters:", best_params)
 
@@ -42,24 +44,51 @@ r2 = r2_score(y_test, y_pred_test)
 print(f"Test R^2: {r2:.4f}")
 print(f"Test MSE: {mse_test:.4f}")
 print(f"Test RMSE: {rmse_test:.4f}")
+if baseline_info:
+    print(f"Validation baseline RMSE (median): {baseline_info['validation_baseline_rmse']:.4f}")
+    print(f"Validation median (baseline): {baseline_info['validation_median']:.4f}")
+test_values = y_test.values.flatten()
+test_median = float(np.median(test_values))
+baseline_test_preds = np.full_like(test_values, test_median)
+baseline_test_rmse = np.sqrt(mean_squared_error(test_values, baseline_test_preds))
+print(f"Test median (baseline): {test_median:.4f}")
+print(f"Test baseline RMSE (median): {baseline_test_rmse:.4f}")
 
 
 # Save the best model to part2_model.pickle
 save_regressor(best_model)
 
+run_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+baseline_metrics_path = f"baseline_metrics_{run_timestamp}.txt"
+validation_median = baseline_info["validation_median"] if baseline_info else float("nan")
+validation_rmse = baseline_info["validation_baseline_rmse"] if baseline_info else float("nan")
+with open(baseline_metrics_path, "w") as metrics_file:
+    metrics_file.write("Validation baseline (median)\n")
+    metrics_file.write(f"  Median value: {validation_median:.6f}\n")
+    metrics_file.write(f"  RMSE: {validation_rmse:.6f}\n\n")
+    metrics_file.write("Test baseline (median)\n")
+    metrics_file.write(f"  Median value: {test_median:.6f}\n")
+    metrics_file.write(f"  RMSE: {baseline_test_rmse:.6f}\n")
+print(f"Saved baseline metrics to {baseline_metrics_path}")
 
 # Display Loss Plot
+loss_plot_path = f"loss_curves_{run_timestamp}.png"
+plt.figure(figsize=(8, 6))
 plt.plot(train_curve, label="Training loss")
 plt.plot(val_curve, label="Validation loss")
 plt.title("Best model training/validation curves")
 plt.legend()
-plt.show()
+plt.tight_layout()
+plt.savefig(loss_plot_path, dpi=150)
+plt.close()
+print(f"Saved loss curves plot to {loss_plot_path}")
 
 y_true = y_test.values.flatten()
 y_pred = y_pred_test.flatten()
 residuals = y_pred - y_true
 
 # Predicted vs Actual Scatter Plot
+pred_plot_path = f"pred_vs_actual_{run_timestamp}.png"
 plt.figure(figsize=(8, 8))
 plt.scatter(
     y_true,
@@ -91,9 +120,12 @@ plt.annotate(
     bbox=dict(boxstyle="round,pad=0.3", facecolor="white", alpha=0.8),
 )
 plt.tight_layout()
-plt.show()
+plt.savefig(pred_plot_path, dpi=150)
+plt.close()
+print(f"Saved predicted-vs-actual plot to {pred_plot_path}")
 
 # Residual Plot (Errors vs Actual Prices)
+residual_plot_path = f"residuals_{run_timestamp}.png"
 plt.figure(figsize=(8, 6))
 plt.scatter(
     y_true,
@@ -107,9 +139,12 @@ plt.xlabel("Actual median house value")
 plt.ylabel("Residual (prediction - actual)")
 plt.title("Residuals vs Actual Prices")
 plt.tight_layout()
-plt.show()
+plt.savefig(residual_plot_path, dpi=150)
+plt.close()
+print(f"Saved residual plot to {residual_plot_path}")
 
 # Histogram of Prediction Errors
+residual_hist_path = f"residual_hist_{run_timestamp}.png"
 plt.figure(figsize=(8, 6))
 plt.hist(residuals, bins=50, alpha=0.7, color="steelblue", edgecolor="black")
 plt.axvline(0, color="r", linestyle="--", linewidth=1)
@@ -117,4 +152,6 @@ plt.xlabel("Residual (prediction - actual)")
 plt.ylabel("Frequency")
 plt.title("Distribution of Prediction Errors")
 plt.tight_layout()
-plt.show()
+plt.savefig(residual_hist_path, dpi=150)
+plt.close()
+print(f"Saved residual histogram to {residual_hist_path}")

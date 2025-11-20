@@ -6,6 +6,7 @@ from torch.utils.data import TensorDataset, DataLoader
 import pickle
 import numpy as np
 import pandas as pd
+import json
 
 from sklearn.preprocessing import LabelBinarizer, MinMaxScaler
 from sklearn.model_selection import train_test_split
@@ -338,13 +339,19 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
     # Train/validation split for search
     X_train, X_val, y_train, y_val = train_test_split(x, y, test_size=val_fraction, random_state=42)
 
-    # Baseline comparison for modl performance
+    # Baseline comparison for model performance
     y_train_std = y_train.std()
-    baseline_pred = y_train.median()
-    baseline_val_rmse = root_mean_squared_error(y_val, np.full_like(y_val, baseline_pred))
+    y_val_values = y_val.values
+    val_median = float(np.median(y_val_values))
+    baseline_val_preds = np.full_like(y_val_values, val_median)
+    baseline_val_rmse = root_mean_squared_error(y_val_values, baseline_val_preds)
     print(f"y_train standard deviation: {y_train_std}")
-    print(f"y_train median: {baseline_pred}")
-    print(f"baseline RMSE: {baseline_val_rmse}")
+    print(f"y_val median: {val_median}")
+    print(f"validation baseline RMSE (median): {baseline_val_rmse}")
+    baseline_info = {
+        "validation_median": val_median,
+        "validation_baseline_rmse": float(baseline_val_rmse),
+    }
 
     best_rmse = float('inf')
     best_params = None
@@ -355,6 +362,8 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
 
     import itertools
     keys = list(grid.keys())
+
+    collected_results = [] if verbose else None
 
     for values in itertools.product(*(grid[k] for k in keys)):
         params = dict(zip(keys, values))
@@ -383,6 +392,10 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
         rmse = reg.score(X_val, y_val)
         if verbose:
             print(f"Validation RMSE = {rmse:.6f}")
+            collected_results.append({
+                "params": params,
+                "rmse": float(rmse),
+            })
 
         # Check if best
         if rmse < best_rmse:
@@ -393,6 +406,27 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
             # store curves from this run
             best_train_curve = reg.training_losses
             best_val_curve   = reg.validation_losses
+    
+    if verbose and collected_results:
+        results_path_txt = "hyperparameter_results.txt"
+        with open(results_path_txt, "w") as fp:
+            fp.write(
+                "Validation baseline (median)\n"
+                f"  Median value: {baseline_info['validation_median']:.6f}\n"
+                f"  RMSE: {baseline_info['validation_baseline_rmse']:.6f}\n\n"
+            )
+            for entry in collected_results:
+                fp.write(f"{entry['params']} -> RMSE: {entry['rmse']:.6f}\n")
+        print(f"Saved hyperparameter search results to {results_path_txt}")
+
+        results_path_json = "hyperparameter_results.json"
+        json_payload = {
+            "validation_baseline": baseline_info,
+            "results": collected_results,
+        }
+        with open(results_path_json, "w") as fp:
+            json.dump(json_payload, fp, indent=2)
+        print(f"Saved hyperparameter search results to {results_path_json}")
 
     # Retrain best model on full data
     if best_params is not None:
@@ -426,6 +460,9 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
 
         best_regressor = final_reg
 
+    if best_regressor is not None:
+        setattr(best_regressor, "validation_baseline", baseline_info)
+
     return best_params, best_regressor, best_train_curve, best_val_curve
 
 
@@ -446,4 +483,3 @@ def example_main():
 
 if __name__ == "__main__":
     example_main()
-

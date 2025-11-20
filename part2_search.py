@@ -55,3 +55,66 @@ plt.title("Best model training/validation curves")
 plt.legend()
 plt.show()
 
+y_true = y_test.values.flatten()
+y_pred = y_pred_test.flatten()
+residuals = y_pred - y_true
+
+# Predicted vs Actual Scatter Plot
+plt.figure(figsize=(8, 8))
+plt.scatter(
+    y_true,
+    y_pred,
+    alpha=0.6,
+    edgecolor="k",
+    linewidth=0.2,
+    label="Predictions",
+)
+axis_min = min(y_true.min(), y_pred.min())
+axis_max = max(y_true.max(), y_pred.max())
+plt.plot(
+    [axis_min, axis_max],
+    [axis_min, axis_max],
+    "r--",
+    linewidth=1,
+    label="Ideal fit (45°)",
+)
+plt.xlabel("Actual median house value")
+plt.ylabel("Predicted median house value")
+plt.title("Predicted vs Actual Home Values")
+plt.legend()
+plt.annotate(
+    f"RMSE: {rmse_test:,.2f}",
+    xy=(0.05, 0.95),
+    xycoords="axes fraction",
+    ha="left",
+    va="top",
+    bbox=dict(boxstyle="round,pad=0.3", facecolor="white", alpha=0.8),
+)
+plt.tight_layout()
+plt.show()
+
+# Residual Plot (Errors vs Actual Prices)
+plt.figure(figsize=(8, 6))
+plt.scatter(
+    y_true,
+    residuals,
+    alpha=0.6,
+    edgecolor="k",
+    linewidth=0.2,
+)
+plt.axhline(0, color="r", linestyle="--", linewidth=1)
+plt.xlabel("Actual median house value")
+plt.ylabel("Residual (prediction - actual)")
+plt.title("Residuals vs Actual Prices")
+plt.tight_layout()
+plt.show()
+
+# Histogram of Prediction Errors
+plt.figure(figsize=(8, 6))
+plt.hist(residuals, bins=50, alpha=0.7, color="steelblue", edgecolor="black")
+plt.axvline(0, color="r", linestyle="--", linewidth=1)
+plt.xlabel("Residual (prediction - actual)")
+plt.ylabel("Frequency")
+plt.title("Distribution of Prediction Errors")
+plt.tight_layout()
+plt.show()

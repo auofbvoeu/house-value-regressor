@@ -9,7 +9,7 @@ import pandas as pd
 
 from sklearn.preprocessing import LabelBinarizer, MinMaxScaler
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error, root_mean_squared_error
+from sklearn.metrics import root_mean_squared_error
 
 class Regressor:
     def __init__(self, x, nb_epoch=1000, hidden_layers=[64, 32], lr=1e-3,
@@ -36,7 +36,7 @@ class Regressor:
         self.lr = lr
         self.batch_size = batch_size
         self.dropout = dropout
-        self.device = torch.device(device if device is not None else "cpu")
+        self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         self.l2_reg = l2_reg
         self.patience = patience
         self.min_delta = min_delta
@@ -338,6 +338,14 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
     # Train/validation split for search
     X_train, X_val, y_train, y_val = train_test_split(x, y, test_size=val_fraction, random_state=42)
 
+    # Baseline comparison for modl performance
+    y_train_std = y_train.std()
+    baseline_pred = y_train.median()
+    baseline_val_rmse = root_mean_squared_error(y_val, np.full_like(y_val, baseline_pred))
+    print(f"y_train standard deviation: {y_train_std}")
+    print(f"y_train median: {baseline_pred}")
+    print(f"baseline RMSE: {baseline_val_rmse}")
+
     best_rmse = float('inf')
     best_params = None
     best_regressor = None
@@ -402,7 +410,7 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
 
         final_reg = Regressor(
             x,
-            nb_epoch=best_params.get('nb_epoch', 50),
+            nb_epoch=optimal_epochs,
             hidden_layers=best_params.get('hidden_layers', [64, 32]),
             lr=best_params.get('lr', 1e-3),
             batch_size=best_params.get('batch_size', 64),

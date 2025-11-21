@@ -1,0 +1,1628 @@
+{
+  "validation_baseline": {
+    "validation_median": 178400.0,
+    "validation_baseline_rmse": 117651.65627700672
+  },
+  "results": [
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 56276.389583365184
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 67232.62499760235
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 69211.81565645683
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 54983.1387184161
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 61193.46418653829
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 67113.54227472999
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 56051.464501371825
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 61782.5556978231
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 70453.38085987393
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 56408.70515599232
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 66484.42654637973
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 70096.97927181581
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 56242.842200783474
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 62831.79638205226
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 68850.17442211213
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 56857.73710772182
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 64831.51078334119
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 66488.87073309884
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 58096.67701696882
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 64177.77271113521
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 71103.79491836853
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 55445.00980664241
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 63384.64429775632
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 74611.36341283834
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 57517.02829723526
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 64403.600833916986
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 67195.57852112412
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 62235.974834619126
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 66107.84289780969
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 73601.85196901065
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 58529.53854445711
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 59801.220137427845
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 68624.7172405473
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 57047.88188206635
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 62111.69920324853
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 68178.91936003754
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 63062.738824180364
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 66111.3919494796
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 74074.46353960347
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 62548.74414517414
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 66400.04743623873
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 70549.15406330052
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 59421.12994766649
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 65604.60623126065
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 72628.68664016228
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 63360.442674002494
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 68133.6378108081
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 71103.3225621634
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 63336.89202003566
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 67527.58959720834
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 71256.24845840663
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 61680.122729435054
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 68710.0708627032
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 75611.90805564015
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 58083.67864486044
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 89637.16689468888
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 103995.63145039584
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 56209.88269472015
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 77950.24619043616
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 113813.66392664835
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 59486.592884843136
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 77587.55837595931
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 101586.45809759031
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 57997.14260337999
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 63345.75342382394
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 90459.82065027075
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 55740.09848872147
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 66179.83863096531
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 80289.8943609574
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 56891.35125425252
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 98162.68551146513
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 98252.6278083126
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 56377.826574148676
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 62369.38689594981
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 87310.65063938547
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 56007.395319493255
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 62295.66622399127
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 71737.61867849529
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 55833.2405384716
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 70458.4710737617
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.1,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 91206.49411872632
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 56376.779371250035
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 59471.52896276413
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 63926.84740291998
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 54662.34131322802
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 56838.55942329229
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 74822.32169186373
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 55248.85186565035
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 55519.64441826406
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 32,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 69287.40741570921
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 53909.43319212513
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 56902.71544082085
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 61678.52011148813
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 55709.51968635489
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 57543.01596333824
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 70315.40416061529
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 55041.81295846585
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 54606.945819969784
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 64,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 70761.36283951673
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.0
+      },
+      "rmse": 55092.52860079546
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.2
+      },
+      "rmse": 58978.70211569913
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0,
+        "dropout": 0.5
+      },
+      "rmse": 59228.80859639088
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.0
+      },
+      "rmse": 57658.026012189795
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.2
+      },
+      "rmse": 57315.12079210326
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.001,
+        "dropout": 0.5
+      },
+      "rmse": 63899.121645002975
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.0
+      },
+      "rmse": 54004.19453727012
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.2
+      },
+      "rmse": 62356.97082526618
+    },
+    {
+      "params": {
+        "hidden_layers": [
+          256,
+          128,
+          128,
+          64
+        ],
+        "lr": 0.01,
+        "batch_size": 128,
+        "nb_epoch": 500,
+        "l2_reg": 0.0001,
+        "dropout": 0.5
+      },
+      "rmse": 59912.735325206
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+Validation baseline (median)
+  Median value: 178400.000000
+  RMSE: 117651.656277
+
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 56276.389583
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 67232.624998
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 69211.815656
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 54983.138718
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 61193.464187
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 67113.542275
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 56051.464501
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 61782.555698
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 70453.380860
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 56408.705156
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 66484.426546
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 70096.979272
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 56242.842201
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 62831.796382
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 68850.174422
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 56857.737108
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 64831.510783
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 66488.870733
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 58096.677017
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 64177.772711
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 71103.794918
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 55445.009807
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 63384.644298
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 74611.363413
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 57517.028297
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 64403.600834
+{'hidden_layers': [32, 16], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 67195.578521
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 62235.974835
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 66107.842898
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 73601.851969
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 58529.538544
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 59801.220137
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 68624.717241
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 57047.881882
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 62111.699203
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 68178.919360
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 63062.738824
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 66111.391949
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 74074.463540
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 62548.744145
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 66400.047436
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 70549.154063
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 59421.129948
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 65604.606231
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 72628.686640
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 63360.442674
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 68133.637811
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 71103.322562
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 63336.892020
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 67527.589597
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 71256.248458
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 61680.122729
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 68710.070863
+{'hidden_layers': [32, 16], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 75611.908056
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 58083.678645
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 89637.166895
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 103995.631450
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 56209.882695
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 77950.246190
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 113813.663927
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 59486.592885
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 77587.558376
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 101586.458098
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 57997.142603
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 63345.753424
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 90459.820650
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 55740.098489
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 66179.838631
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 80289.894361
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 56891.351254
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 98162.685511
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 98252.627808
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 56377.826574
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 62369.386896
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 87310.650639
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 56007.395319
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 62295.666224
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 71737.618678
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 55833.240538
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 70458.471074
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.1, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 91206.494119
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 56376.779371
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 59471.528963
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 63926.847403
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 54662.341313
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 56838.559423
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 74822.321692
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 55248.851866
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 55519.644418
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 32, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 69287.407416
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 53909.433192
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 56902.715441
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 61678.520111
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 55709.519686
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 57543.015963
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 70315.404161
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 55041.812958
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 54606.945820
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 64, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 70761.362840
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.0} -> RMSE: 55092.528601
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.2} -> RMSE: 58978.702116
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0, 'dropout': 0.5} -> RMSE: 59228.808596
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.0} -> RMSE: 57658.026012
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.2} -> RMSE: 57315.120792
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.001, 'dropout': 0.5} -> RMSE: 63899.121645
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.0} -> RMSE: 54004.194537
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.2} -> RMSE: 62356.970825
+{'hidden_layers': [256, 128, 128, 64], 'lr': 0.01, 'batch_size': 128, 'nb_epoch': 500, 'l2_reg': 0.0001, 'dropout': 0.5} -> RMSE: 59912.735325

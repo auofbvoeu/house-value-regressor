@@ -399,7 +399,7 @@ def perform_hyperparameter_search(x, y, val_fraction=0.2, grid=None, verbose=Tru
 
         # Check if best
         if rmse < best_rmse:
-            best_mse = rmse
+            best_rmse = rmse
             best_params = params
             best_regressor = reg
 

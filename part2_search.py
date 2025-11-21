@@ -18,14 +18,39 @@ x_train, x_test, y_train, y_test = train_test_split(
 )
 
 # Run hyperparameter search on the 80% training set
-best_params, best_model, train_curve, val_curve = perform_hyperparameter_search(
+'''best_params, best_model, train_curve, val_curve = perform_hyperparameter_search(
     x_train, y_train,
     val_fraction=0.2,
     verbose=True
+)'''
+
+# Used to get around re-running grid-search for visualisations
+from part2_house_value_regression import Regressor, save_regressor
+
+best_model = Regressor(
+    x,
+    nb_epoch=500,
+    hidden_layers=[256, 128, 128, 64],
+    lr=0.01,
+    batch_size=64,
+    dropout=0.0,
+    l2_reg=0.0,
 )
+
+x_subtrain, x_val, y_subtrain, y_val = train_test_split(
+    x_train, y_train, test_size=0.2, random_state=42
+)
+
+best_model.fit(x_subtrain, y_subtrain, verbose=True, validation_data=(x_val, y_val))
+save_regressor(best_model)
+
+train_curve = best_model.training_losses
+val_curve = best_model.validation_losses 
+
 baseline_info = getattr(best_model, "validation_baseline", None)
 
-print("Best hyperparameters:", best_params)
+
+# print("Best hyperparameters:", best_params)
 
 # Evaluate the best model on the training set (the 80% used for search/training)
 y_pred_train = best_model.predict(x_train)
@@ -56,7 +81,7 @@ print(f"Test baseline RMSE (median): {baseline_test_rmse:.4f}")
 
 
 # Save the best model to part2_model.pickle
-save_regressor(best_model)
+#save_regressor(best_model)
 
 run_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 baseline_metrics_path = f"baseline_metrics_{run_timestamp}.txt"

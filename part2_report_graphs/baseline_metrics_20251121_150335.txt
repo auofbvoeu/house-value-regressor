@@ -1,0 +1,7 @@
+Validation baseline (median)
+  Median value: 178400.000000
+  RMSE: 117651.656277
+
+Test baseline (median)
+  Median value: 179400.000000
+  RMSE: 121031.774502

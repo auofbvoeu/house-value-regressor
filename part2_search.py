@@ -18,14 +18,14 @@ x_train, x_test, y_train, y_test = train_test_split(
 )
 
 # Run hyperparameter search on the 80% training set
-'''best_params, best_model, train_curve, val_curve = perform_hyperparameter_search(
+best_params, best_model, train_curve, val_curve = perform_hyperparameter_search(
     x_train, y_train,
     val_fraction=0.2,
     verbose=True
-)'''
+)
 
 # Used to get around re-running grid-search for visualisations
-from part2_house_value_regression import Regressor, save_regressor
+"""from part2_house_value_regression import Regressor, save_regressor
 
 best_model = Regressor(
     x,
@@ -45,12 +45,11 @@ best_model.fit(x_subtrain, y_subtrain, verbose=True, validation_data=(x_val, y_v
 save_regressor(best_model)
 
 train_curve = best_model.training_losses
-val_curve = best_model.validation_losses 
+val_curve = best_model.validation_losses """
 
 baseline_info = getattr(best_model, "validation_baseline", None)
 
-
-# print("Best hyperparameters:", best_params)
+print("Best hyperparameters:", best_params)
 
 # Evaluate the best model on the training set (the 80% used for search/training)
 y_pred_train = best_model.predict(x_train)
